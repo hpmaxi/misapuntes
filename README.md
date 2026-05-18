@@ -1,7 +1,7 @@
 # Mis Apuntes
 
-Convertí imágenes (PNG, JPG, WEBP, GIF, HEIC) a un PDF — una imagen por página.
-Todo corre en el navegador: las fotos **no salen del dispositivo**.
+Imágenes a PDF. Una imagen por página.
+Soporta PNG, JPG, WEBP, GIF y HEIC.
 
 → Live: https://hpmaxi.github.io/misapuntes/
 

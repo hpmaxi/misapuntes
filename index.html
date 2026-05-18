@@ -402,6 +402,127 @@
     color: var(--ink-soft);
     letter-spacing: 0.1em;
   }
+  /* Collapsible sections */
+  details.section-collapsible > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 0;
+    padding: 4px 0;
+  }
+  details.section-collapsible > summary::-webkit-details-marker { display: none; }
+  details.section-collapsible[open] > summary { margin-bottom: 12px; }
+  .section-meta {
+    margin-left: auto;
+    color: var(--rust);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+  }
+  .chevron {
+    font-family: monospace;
+    color: var(--ink-soft);
+    transition: transform 0.2s;
+    font-size: 14px;
+    margin-left: 6px;
+  }
+  .chevron.only-chevron { margin-left: auto; }
+  details.section-collapsible[open] .chevron { transform: rotate(180deg); }
+
+  /* Support / contact cards */
+  .aside-card {
+    background: var(--paper-2);
+    border: 1.5px solid var(--ink);
+    padding: 16px;
+  }
+  .aside-text {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+  .support-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .support-btn {
+    text-align: center;
+    text-decoration: none;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 12px 8px;
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.1s;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+  }
+  .support-btn:hover {
+    background: var(--rust);
+    color: var(--paper);
+    border-color: var(--rust);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .support-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  /* Contact form */
+  .field-stack { display: grid; gap: 10px; }
+  .input, .textarea {
+    width: 100%;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+  .textarea { min-height: 100px; resize: vertical; }
+  .input:focus, .textarea:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px var(--rust);
+    border-color: var(--rust);
+  }
+  .btn-send {
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 12px 20px;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: all 0.1s;
+    font-style: italic;
+  }
+  .btn-send:not(:disabled):hover {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+  .btn-send:not(:disabled):active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .btn-send:disabled {
+    background: var(--paper-2);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .honeypot { position: absolute; left: -10000px; opacity: 0; pointer-events: none; }
+
   /* Desktop tweaks */
   @media (min-width: 700px) {
     main { max-width: 640px; margin: 0 auto; }
@@ -434,7 +555,7 @@
     <path d="M 30 78 Q 40 76 50 78 L 48 92 L 32 92 Z" fill="#5da647" stroke="#1a1612" stroke-width="2"/>
   </svg>
   <h1>Mis<br>Apuntes.</h1>
-  <p class="tagline">Pasá tus apuntes, pizarrones o bocetos a PDF. Una imagen por página. Nunca salen de tu dispositivo.</p>
+  <p class="tagline">Imágenes a PDF.</p>
 </header>
 
 <main>
@@ -448,15 +569,15 @@
     </label>
   </div>
 
-  <div class="section">
-    <div class="section-label"><span class="num">02</span> Orden de páginas <span id="count" style="margin-left:auto; color:var(--rust); font-family:Fraunces,serif; font-style:italic;">0/50</span></div>
+  <details class="section section-collapsible">
+    <summary class="section-label"><span class="num">02</span> Orden de páginas <span class="section-meta" id="count">0/50</span> <span class="chevron" aria-hidden="true">▾</span></summary>
     <div class="list" id="list">
       <div class="empty" id="empty">— Sin imágenes aún —</div>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <div class="section-label"><span class="num">03</span> Formato</div>
+  <details class="section section-collapsible">
+    <summary class="section-label"><span class="num">03</span> Formato <span class="chevron only-chevron" aria-hidden="true">▾</span></summary>
     <div class="options">
 
       <div class="field">
@@ -497,13 +618,13 @@
         <label class="field-label">Calidad de impresión</label>
         <div class="seg" data-field="dpi">
           <button data-value="150">150 dpi</button>
-          <button data-value="200" class="active">200 dpi</button>
-          <button data-value="300">300 dpi</button>
+          <button data-value="200">200 dpi</button>
+          <button data-value="300" class="active">300 dpi</button>
         </div>
       </div>
 
     </div>
-  </div>
+  </details>
 
   <div class="progress" id="progress">
     <div class="progress-bar-wrap"><div class="progress-bar" id="bar"></div></div>
@@ -516,6 +637,34 @@
     <a id="download-link" download="documento.pdf">↓ Descargar PDF</a>
   </div>
 
+  <div class="section">
+    <div class="section-label"><span class="num">★</span> Si te sirvió</div>
+    <div class="aside-card">
+      <p class="aside-text">Invitame un cafecito ☕</p>
+      <div class="support-actions">
+        <a class="support-btn" href="https://cafecito.app/microapps" target="_blank" rel="noopener noreferrer">Cafecito</a>
+        <a class="support-btn" href="https://link.mercadopago.com.ar/microapps" target="_blank" rel="noopener noreferrer">MercadoPago</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><span class="num">✎</span> Escribime</div>
+    <div class="aside-card">
+      <p class="aside-text">Si te sirvió, tenés alguna idea de mejora, o querés charlar de cualquier otra oportunidad — no dudes en contactarte.</p>
+      <form id="contact-form" class="field-stack" novalidate>
+        <input type="hidden" name="access_key" value="5dd5cdda-5e78-42ec-9480-366fca1fb2f7">
+        <input type="hidden" name="subject" value="Mis Apuntes — mensaje">
+        <input type="hidden" name="from_name" value="Mis Apuntes">
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+        <input class="input" type="text" name="name" placeholder="Tu nombre" required autocomplete="name">
+        <input class="input" type="text" name="whatsapp" placeholder="WhatsApp (opcional)" inputmode="tel" autocomplete="tel">
+        <textarea class="textarea" name="message" placeholder="Tu mensaje" required></textarea>
+        <button type="submit" class="btn-send">Enviar mensaje →</button>
+      </form>
+    </div>
+  </div>
+
 </main>
 
 <div class="cta-bar">
@@ -524,7 +673,7 @@
   </button>
 </div>
 
-<footer>HECHO EN EL NAVEGADOR · NADA SE SUBE</footer>
+<footer>MIS APUNTES</footer>
 
 <div class="toast" id="toast"></div>
 
@@ -538,7 +687,7 @@
       orientation: 'auto',
       fit: 'fit',
       margin: 10,
-      dpi: 200,
+      dpi: 300,
     },
   };
 
@@ -860,6 +1009,37 @@
 
     const blob = doc.output('blob');
     return URL.createObjectURL(blob);
+  }
+
+  // ---- Contact form ----
+  const contactForm = $('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = contactForm.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Enviando…';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(contactForm),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) {
+          throw new Error(data.message || ('HTTP ' + res.status));
+        }
+        showToast('¡Gracias! Mensaje enviado.');
+        contactForm.reset();
+        btn.textContent = '✓ Enviado';
+        setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 3500);
+      } catch (err) {
+        console.error('contact send failed:', err);
+        showToast('No se pudo enviar — probá de nuevo');
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    });
   }
 
   function orientationFor(img, mode) {
